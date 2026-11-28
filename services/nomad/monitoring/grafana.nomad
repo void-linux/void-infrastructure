@@ -52,7 +52,11 @@ job "grafana" {
       }
 
       config {
-        image = "docker.io/grafana/grafana:12.0.1"
+        image = "docker.io/grafana/grafana:13.3.2"
+      }
+
+      resources {
+        memory = 600
       }
 
       env {
@@ -62,7 +66,7 @@ job "grafana" {
         GF_AUTH_LDAP_ALLOW_SIGN_UP = "true"
         GF_AUTH_LDAP_CONFIG_FILE   = "/local/ldap.toml"
         GF_AUTH_LDAP_ENABLED       = "true"
-        GF_INSTALL_PLUGINS         = "victoriametrics-logs-datasource"
+        GF_PREINSTALL_PLUGINS      = "victoriametrics-logs-datasource"
       }
 
       template {
